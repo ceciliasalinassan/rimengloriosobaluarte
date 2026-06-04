@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Deportivo Ricardo Méndez</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#020307" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="real-stadium-bg"></div>
+  <div class="real-players-bg"></div>
+  <div class="real-fireworks-bg"></div>
+  <div class="animated-bg"></div>
+  <div class="blue-orbit"></div>
+  <div class="gold-particles"></div>
+
+  <aside class="side-nav">
+    <img src="logo_ricardo_mendez.png" class="club-mark" alt="Ricardo Méndez" />
+    <a href="#inicio"><b>🏠</b><span>Inicio</span></a>
+    <a href="#historia"><b>★</b><span>Historia</span></a>
+    <a href="#series"><b>⚽</b><span>Series</span></a>
+    <a href="#noticias"><b>📰</b><span>Noticias</span></a>
+    <a href="#galeria"><b>📸</b><span>Media</span></a>
+    <a href="#fixture"><b>📅</b><span>Fixture</span></a>
+    <a href="#posiciones"><b>🏆</b><span>Tabla</span></a>
+    <a href="#grafico-series"><b>📈</b><span>Gráfico</span></a>
+    <a href="#acumulativa"><b>📊</b><span>General</span></a>
+    <button id="openAdmin"><b>⚙️</b><span>Admin</span></button>
+  </aside>
+
+  <main class="page">
+    <section id="inicio" class="hero">
+      <header class="topbar">
+        <div>
+          <strong id="siteClubName">Club Deportivo Ricardo Méndez</strong>
+          <span>Portal oficial · San Carlos</span>
+        </div>
+        <nav>
+          <a href="#posiciones">Posiciones</a>
+          <a href="#grafico-series">Gráfico</a>
+          <a href="#acumulativa">Acumulativa</a>
+          <a href="#galeria">Fotos/Videos</a>
+          <a class="social-mini" href="https://www.instagram.com/cd_ricardomendez_sancarlos" target="_blank">📸 Instagram</a>
+          <a class="social-mini" href="https://www.facebook.com/RICARDOMENDEZSANCARLOS" target="_blank">📘 Facebook</a>
+          <button id="openAdminTop">Panel Admin</button>
+        </nav>
+      </header>
+
+      <section class="top-sponsors">
+        <div class="top-sponsors-title">Auspiciadores oficiales</div>
+        <div class="top-sponsor-carousel">
+          <div id="topSponsorGrid" class="top-sponsor-grid"></div>
+        </div>
+      </section>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="tag">Premium Football · Negro · Dorado · Azul eléctrico</span>
+          <h1 id="mainTitle">Ricardo Méndez</h1>
+          <p id="mainSubtitle" class="subtitle">Más que un club, una familia.</p>
+          <p id="mainDescription" class="lead">Web pública profesional con administración privada para noticias, socios, fixture, puntajes, fotos, videos, auspiciadores e historia institucional.</p>
+          <div class="hero-actions">
+            <a href="#posiciones" class="btn btn-gold">Ver posiciones</a>
+            <a href="#socios" class="btn btn-blue">Hazte socio</a>
+          </div>
+        </div>
+
+        <div class="badge-stage">
+          <div class="rotating-ring"></div>
+          <img src="logo_ricardo_mendez.png" alt="Escudo Ricardo Méndez" />
+        </div>
+
+        <article class="next-card match-pro">
+          <small>🔥 Partido destacado</small>
+          <div class="versus versus-pro">
+            <div class="team-block">
+              <img class="team-logo rm-logo-solid" src="logo_ricardo_mendez.png" alt="Ricardo Méndez">
+              <span id="homeTeamName">Ricardo Méndez</span>
+            </div>
+            <b>VS</b>
+            <div class="team-block">
+              <img id="rivalLogoPublic" class="team-logo rival-logo" alt="Club rival">
+              <span id="rivalNamePublic">Club Rival</span>
+            </div>
+          </div>
+          <div class="match-info">
+            <p id="nextMatchPublic">Sábado 25 Mayo · 15:00 hrs</p>
+            <p id="nextPlacePublic">Cancha por confirmar</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article><span>Series</span><b id="metricSeries">11</b></article>
+      <article><span>Socios activos</span><b id="metricSocios">246</b></article>
+      <article><span>Auspiciadores</span><b id="metricSponsors">17</b></article>
+      <article><span>Aniversario</span><b id="metricAnniversary">12/08</b></article>
+    </section>
+
+    <section id="historia" class="section">
+      <div class="section-head"><h2>Historia del club</h2><p>Identidad, tradición y presente institucional.</p></div>
+      <div class="history-grid">
+        <article><h3>Cómo fue creado</h3><p id="clubHistory"></p></article>
+        <article><span>Presidente actual</span><h3 id="clubPresident"></h3><p>Dato institucional actualizado por administración.</p></article>
+      </div>
+    </section>
+
+    <section id="aniversario" class="section">
+      <div class="anniversary">
+        <div><span>Aniversario oficial</span><h2 id="anniversaryText">12/08/2026</h2><p>Fecha destacada del Club Deportivo Ricardo Méndez.</p></div>
+        <img src="logo_ricardo_mendez.png" alt="Escudo">
+      </div>
+    </section>
+
+    <section id="series" class="section">
+      <div class="section-head"><h2>Series en competencia</h2><p>Selecciona una serie para ver sus puntajes.</p></div>
+      <div class="series-cloud"><button class="serie-pill" data-serie="SERIE PEQUES">SERIE PEQUES</button>
+<button class="serie-pill" data-serie="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</button>
+<button class="serie-pill" data-serie="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</button>
+<button class="serie-pill" data-serie="SERIE JUVENILES">SERIE JUVENILES</button>
+<button class="serie-pill" data-serie="SERIE ORO">SERIE ORO</button>
+<button class="serie-pill" data-serie="SERIE SUPER SENIOR">SERIE SUPER SENIOR</button>
+<button class="serie-pill" data-serie="SERIE SENIOR">SERIE SENIOR</button>
+<button class="serie-pill" data-serie="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</button>
+<button class="serie-pill" data-serie="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</button>
+<button class="serie-pill" data-serie="SERIE PLATINOS">SERIE PLATINOS</button>
+<button class="serie-pill" data-serie="SERIE HONOR">SERIE HONOR</button></div>
+    </section>
+
+    <section id="noticias" class="section">
+      <div class="section-head"><h2>Noticias</h2><p>Publicaciones oficiales del club.</p></div>
+      <div id="newsGrid" class="cards"></div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="section-head"><h2>Fotos y videos</h2><p>Galería pública autorizada.</p></div>
+      <div id="galleryGrid" class="gallery"></div>
+    </section>
+
+    <section id="fixture" class="section">
+      <div class="section-head"><h2>Fixture</h2><p>Calendario por serie.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Serie</th><th>Partido</th><th>Cancha</th><th>Hora</th></tr></thead><tbody id="fixtureRows"></tbody></table></div>
+    </section>
+
+    <section id="posiciones" class="section">
+      <div class="section-head"><h2>Tabla de posiciones</h2><p>Vista pública sin botones de carga.</p></div>
+      <div class="public-tools"><select id="standingSerieSelect"><option value="SERIE PEQUES">SERIE PEQUES</option>
+<option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
+<option value="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</option>
+<option value="SERIE JUVENILES">SERIE JUVENILES</option>
+<option value="SERIE ORO">SERIE ORO</option>
+<option value="SERIE SUPER SENIOR">SERIE SUPER SENIOR</option>
+<option value="SERIE SENIOR">SERIE SENIOR</option>
+<option value="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</option>
+<option value="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</option>
+<option value="SERIE PLATINOS">SERIE PLATINOS</option>
+<option value="SERIE HONOR">SERIE HONOR</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Equipo</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>DG</th><th>PTS</th></tr></thead><tbody id="standingRows"></tbody></table></div>
+    </section>
+
+    <section id="grafico-series" class="section">
+      <div class="section-head"><h2>Gráfico futurista por series</h2><p>Puntaje del Club Ricardo Méndez por cada serie.</p></div>
+      <div class="score-chart-card">
+        <div class="chart-header"><span>Rendimiento por serie</span><strong id="chartTotalPoints">0 pts</strong></div>
+        <div id="seriesScoreChart" class="series-score-chart"></div>
+      </div>
+    </section>
+
+    <section id="acumulativa" class="section">
+      <div class="section-head"><h2>Tabla acumulativa general</h2><p>Suma todos los puntos ganados en todas las series.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Club</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>DG</th><th>PTS Total</th></tr></thead><tbody id="cumulativeRows"></tbody></table></div>
+    </section>
+
+    <section id="socios" class="section split">
+      <div>
+        <div class="section-head"><h2>Solicitud nuevo socio</h2><p>Al enviar, se abrirá WhatsApp para notificar al administrador.</p></div>
+        <form id="memberRequestForm" class="form-card">
+          <input id="memberName" placeholder="Nombre completo" required>
+          <input id="memberRut" placeholder="RUT" required>
+          <input id="memberPhone" placeholder="Teléfono" required>
+          <select id="memberType"><option>Socio activo</option><option>Jugador</option><option>Apoderado</option><option>Dirigente</option></select>
+          <button>🟢 Enviar solicitud por WhatsApp</button>
+        </form>
+      </div>
+      <div class="info-card">
+        <h3>Redes oficiales</h3>
+        <p>Sigue al club y contacta directamente por nuestras redes.</p>
+        <div class="social-box">
+          <a class="wa" href="https://wa.me/56994413797" target="_blank">🟢 WhatsApp</a>
+          <a class="ig" href="https://www.instagram.com/cd_ricardomendez_sancarlos" target="_blank">📸 Instagram</a>
+          <a class="fb" href="https://www.facebook.com/RICARDOMENDEZSANCARLOS" target="_blank">📘 Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="adminModal" class="modal">
+    <div class="modal-box">
+      <button id="closeAdmin" class="close">×</button>
+      <div id="loginPanel">
+        <h2>Acceso administrador</h2>
+        <p>Clave demo: <b>admin1932</b></p>
+        <input id="adminPassword" type="password" placeholder="Clave administrador">
+        <button id="loginBtn">Ingresar</button>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <h2>Panel administrador total</h2>
+        <div class="admin-tabs">
+          <button class="tab active" data-tab="tabGeneral">General</button>
+          <button class="tab" data-tab="tabPartido">Próximo partido</button>
+          <button class="tab" data-tab="tabHistoria">Historia</button>
+          <button class="tab" data-tab="tabNoticias">Noticias</button>
+          <button class="tab" data-tab="tabGaleria">Fotos/Videos</button>
+          <button class="tab" data-tab="tabFixture">Fixture</button>
+          <button class="tab" data-tab="tabPosiciones">Puntajes</button>
+          <button class="tab" data-tab="tabSocios">Socios</button>
+          <button class="tab" data-tab="tabSponsors">Auspiciadores</button>
+        </div>
+
+        <section id="tabGeneral" class="tab-content">
+          <input id="editClubName" placeholder="Nombre del club">
+          <input id="editMainTitle" placeholder="Título principal">
+          <input id="editSubtitle" placeholder="Frase principal">
+          <textarea id="editDescription" placeholder="Descripción principal"></textarea>
+          <input id="anniversaryInput" placeholder="Aniversario. Ej: 12/08/2026">
+          <input id="whatsappInput" placeholder="WhatsApp. Ej: 56994413797">
+          <input id="metricSeriesInput" placeholder="Cantidad de series">
+          <input id="metricSociosInput" placeholder="Cantidad de socios">
+          <input id="metricSponsorsInput" placeholder="Cantidad de auspiciadores">
+          <input id="metricAnniversaryInput" placeholder="Métrica aniversario. Ej: 12/08">
+          <button id="saveGeneral">Guardar general</button>
+        </section>
+
+        <section id="tabPartido" class="tab-content hidden">
+          <input id="matchRival" placeholder="Nombre club rival">
+          <input id="matchLogoFile" type="file" accept="image/*"><p class="hint">Al cargar un logo con fondo blanco, el sistema lo limpiará, recortará y centrará automáticamente.</p>
+          <input id="matchLogoUrl" placeholder="O pega URL del logo rival">
+          <select id="matchSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
+<option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
+<option value="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</option>
+<option value="SERIE JUVENILES">SERIE JUVENILES</option>
+<option value="SERIE ORO">SERIE ORO</option>
+<option value="SERIE SUPER SENIOR">SERIE SUPER SENIOR</option>
+<option value="SERIE SENIOR">SERIE SENIOR</option>
+<option value="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</option>
+<option value="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</option>
+<option value="SERIE PLATINOS">SERIE PLATINOS</option>
+<option value="SERIE HONOR">SERIE HONOR</option></select>
+          <input id="matchDate" placeholder="Día/fecha. Ej: Sábado 25 Mayo">
+          <input id="matchHour" placeholder="Hora. Ej: 15:00 hrs">
+          <input id="matchPlace" placeholder="Cancha / estadio">
+          <button id="saveMatch">Guardar próximo partido</button>
+        </section>
+
+        <section id="tabHistoria" class="tab-content hidden">
+          <textarea id="historyInput" placeholder="Historia del club"></textarea>
+          <input id="presidentInput" placeholder="Presidente actual">
+          <button id="saveHistory">Guardar historia</button>
+        </section>
+
+        <section id="tabNoticias" class="tab-content hidden">
+          <input id="newsTitle" placeholder="Título noticia">
+          <textarea id="newsText" placeholder="Texto noticia"></textarea>
+          <button id="addNews">Publicar noticia</button>
+        </section>
+
+        <section id="tabGaleria" class="tab-content hidden">
+          <input id="mediaTitle" placeholder="Título">
+          <input id="mediaFile" type="file" accept="image/*,video/*">
+          <input id="mediaUrl" placeholder="O pega URL">
+          <select id="mediaType"><option>Foto</option><option>Video</option></select>
+          <button id="addMedia">Adjuntar y publicar</button>
+        </section>
+
+        <section id="tabFixture" class="tab-content hidden">
+          <input id="fxDate" placeholder="Fecha">
+          <select id="fxSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
+<option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
+<option value="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</option>
+<option value="SERIE JUVENILES">SERIE JUVENILES</option>
+<option value="SERIE ORO">SERIE ORO</option>
+<option value="SERIE SUPER SENIOR">SERIE SUPER SENIOR</option>
+<option value="SERIE SENIOR">SERIE SENIOR</option>
+<option value="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</option>
+<option value="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</option>
+<option value="SERIE PLATINOS">SERIE PLATINOS</option>
+<option value="SERIE HONOR">SERIE HONOR</option></select>
+          <input id="fxGame" placeholder="Partido">
+          <input id="fxPlace" placeholder="Cancha">
+          <input id="fxHour" placeholder="Hora">
+          <button id="addFixture">Guardar partido</button>
+        </section>
+
+        <section id="tabPosiciones" class="tab-content hidden">
+          <select id="posSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
+<option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
+<option value="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</option>
+<option value="SERIE JUVENILES">SERIE JUVENILES</option>
+<option value="SERIE ORO">SERIE ORO</option>
+<option value="SERIE SUPER SENIOR">SERIE SUPER SENIOR</option>
+<option value="SERIE SENIOR">SERIE SENIOR</option>
+<option value="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</option>
+<option value="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</option>
+<option value="SERIE PLATINOS">SERIE PLATINOS</option>
+<option value="SERIE HONOR">SERIE HONOR</option></select>
+          <input id="positionsCsv" type="file" accept=".csv,text/csv">
+          <p class="hint">Formato CSV: serie,equipo,pj,pg,pe,pp,dg,pts</p>
+          <button id="importCsv">Cargar CSV automático</button>
+          <button id="downloadTemplateAdmin">Descargar plantilla CSV</button>
+          <hr>
+          <input id="posTeam" placeholder="Equipo">
+          <input id="posPJ" placeholder="PJ"><input id="posPG" placeholder="PG"><input id="posPE" placeholder="PE"><input id="posPP" placeholder="PP"><input id="posDG" placeholder="DG"><input id="posPTS" placeholder="PTS">
+          <button id="addPosition">Agregar manual</button>
+        </section>
+
+        <section id="tabSocios" class="tab-content hidden"><div id="requestList"></div></section>
+
+        <section id="tabSponsors" class="tab-content hidden">
+          <input id="sponsorName" placeholder="Nombre auspiciador">
+          <input id="sponsorFile" type="file" accept="image/*"><p class="hint">Los auspiciadores se limpian, recortan y mantienen el mismo estilo visual automáticamente.</p>
+          <input id="sponsorUrl" placeholder="O pega URL de logo">
+          <button id="addSponsor">Agregar auspiciador</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');</script>
+</body>
+</html>
