@@ -12,7 +12,8 @@
   <div class="real-stadium-bg"></div>
   <div class="real-players-bg"></div>
   <div class="real-fireworks-bg"></div>
-  <div class="animated-bg"></div>
+  <div class="smoke-layer"></div>
+  <div class="led-lines"></div>
   <div class="blue-orbit"></div>
   <div class="gold-particles"></div>
 
@@ -20,13 +21,12 @@
     <img src="logo_ricardo_mendez.png" class="club-mark" alt="Ricardo Méndez" />
     <a href="#inicio"><b>🏠</b><span>Inicio</span></a>
     <a href="#historia"><b>★</b><span>Historia</span></a>
-    <a href="#series"><b>⚽</b><span>Series</span></a>
+    <a href="#resultados"><b>⚽</b><span>Resultados</span></a>
+    <a href="#ranking"><b>🏆</b><span>Ranking</span></a>
     <a href="#noticias"><b>📰</b><span>Noticias</span></a>
     <a href="#galeria"><b>📸</b><span>Media</span></a>
-    <a href="#fixture"><b>📅</b><span>Fixture</span></a>
-    <a href="#posiciones"><b>🏆</b><span>Tabla</span></a>
-    <a href="#grafico-series"><b>📈</b><span>Gráfico</span></a>
-    <a href="#acumulativa"><b>📊</b><span>General</span></a>
+    <a href="#posiciones"><b>📊</b><span>Tabla</span></a>
+    <a href="#palmares"><b>🥇</b><span>Palmarés</span></a>
     <button id="openAdmin"><b>⚙️</b><span>Admin</span></button>
   </aside>
 
@@ -38,21 +38,19 @@
           <span>Portal oficial · San Carlos</span>
         </div>
         <nav>
+          <a href="#resultados">Resultados</a>
+          <a href="#ranking">Ranking</a>
           <a href="#posiciones">Posiciones</a>
-          <a href="#grafico-series">Gráfico</a>
-          <a href="#acumulativa">Acumulativa</a>
-          <a href="#galeria">Fotos/Videos</a>
-          <a class="social-mini" href="https://www.instagram.com/cd_ricardomendez_sancarlos" target="_blank">📸 Instagram</a>
-          <a class="social-mini" href="https://www.facebook.com/RICARDOMENDEZSANCARLOS" target="_blank">📘 Facebook</a>
+          <a href="#palmares">Palmarés</a>
+          <a class="social-mini" id="instagramTop" href="https://www.instagram.com/cd_ricardomendez_sancarlos" target="_blank">📸 Instagram</a>
+          <a class="social-mini" id="facebookTop" href="https://www.facebook.com/RICARDOMENDEZSANCARLOS" target="_blank">📘 Facebook</a>
           <button id="openAdminTop">Panel Admin</button>
         </nav>
       </header>
 
       <section class="top-sponsors">
         <div class="top-sponsors-title">Auspiciadores oficiales</div>
-        <div class="top-sponsor-carousel">
-          <div id="topSponsorGrid" class="top-sponsor-grid"></div>
-        </div>
+        <div class="top-sponsor-carousel"><div id="topSponsorGrid" class="top-sponsor-grid"></div></div>
       </section>
 
       <div class="hero-grid">
@@ -62,13 +60,14 @@
           <p id="mainSubtitle" class="subtitle">Más que un club, una familia.</p>
           <p id="mainDescription" class="lead">Web pública profesional con administración privada para noticias, socios, fixture, puntajes, fotos, videos, auspiciadores e historia institucional.</p>
           <div class="hero-actions">
-            <a href="#posiciones" class="btn btn-gold">Ver posiciones</a>
+            <a href="#resultados" class="btn btn-gold">Últimos resultados</a>
             <a href="#socios" class="btn btn-blue">Hazte socio</a>
           </div>
         </div>
 
-        <div class="badge-stage">
+        <div class="badge-stage premium-badge">
           <div class="rotating-ring"></div>
+          <div class="shield-shine"></div>
           <img src="logo_ricardo_mendez.png" alt="Escudo Ricardo Méndez" />
         </div>
 
@@ -94,10 +93,25 @@
     </section>
 
     <section class="metrics">
-      <article><span>Series</span><b id="metricSeries">11</b></article>
-      <article><span>Socios activos</span><b id="metricSocios">246</b></article>
-      <article><span>Auspiciadores</span><b id="metricSponsors">17</b></article>
+      <article><span>Series</span><b id="metricSeries" data-count="11">0</b></article>
+      <article><span>Socios activos</span><b id="metricSocios" data-count="246">0</b></article>
+      <article><span>Años de historia</span><b id="metricYears" data-count="94">0</b></article>
+      <article><span>Campeonatos</span><b id="metricTitles" data-count="0">0</b></article>
+      <article><span>Auspiciadores</span><b id="metricSponsors" data-count="0">0</b></article>
       <article><span>Aniversario</span><b id="metricAnniversary">12/08</b></article>
+    </section>
+
+    <section id="resultados" class="section">
+      <div class="section-head"><h2>Centro de resultados</h2><p>Últimos partidos oficiales del club.</p></div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+
+    <section id="ranking" class="section">
+      <div class="section-head"><h2>Ranking general del club</h2><p>Rendimiento acumulado por serie.</p></div>
+      <div class="ranking-card">
+        <div id="rankingRows" class="ranking-rows"></div>
+        <div class="ranking-total">Puntaje general del club: <strong id="rankingTotal">0 pts</strong></div>
+      </div>
     </section>
 
     <section id="historia" class="section">
@@ -106,6 +120,21 @@
         <article><h3>Cómo fue creado</h3><p id="clubHistory"></p></article>
         <article><span>Presidente actual</span><h3 id="clubPresident"></h3><p>Dato institucional actualizado por administración.</p></article>
       </div>
+    </section>
+
+    <section id="timeline" class="section">
+      <div class="section-head"><h2>Línea de tiempo</h2><p>Momentos importantes desde 1932.</p></div>
+      <div id="timelineGrid" class="timeline-grid"></div>
+    </section>
+
+    <section id="directiva" class="section">
+      <div class="section-head"><h2>Directiva</h2><p>Equipo dirigencial del Club Deportivo Ricardo Méndez.</p></div>
+      <div id="directivaGrid" class="directiva-grid"></div>
+    </section>
+
+    <section id="palmares" class="section">
+      <div class="section-head"><h2>Palmarés histórico</h2><p>Campeonatos, copas y reconocimientos.</p></div>
+      <div id="palmaresGrid" class="palmares-grid"></div>
     </section>
 
     <section id="aniversario" class="section">
@@ -131,12 +160,12 @@
     </section>
 
     <section id="noticias" class="section">
-      <div class="section-head"><h2>Noticias</h2><p>Publicaciones oficiales del club.</p></div>
-      <div id="newsGrid" class="cards"></div>
+      <div class="section-head"><h2>Noticias destacadas</h2><p>Publicaciones oficiales del club con imagen.</p></div>
+      <div id="newsGrid" class="cards news-pro"></div>
     </section>
 
     <section id="galeria" class="section">
-      <div class="section-head"><h2>Fotos y videos</h2><p>Galería pública autorizada.</p></div>
+      <div class="section-head"><h2>Galería profesional</h2><p>Fotos, videos, partidos, celebraciones y premiaciones.</p></div>
       <div id="galleryGrid" class="gallery"></div>
     </section>
 
@@ -189,9 +218,9 @@
         <h3>Redes oficiales</h3>
         <p>Sigue al club y contacta directamente por nuestras redes.</p>
         <div class="social-box">
-          <a class="wa" href="https://wa.me/56994413797" target="_blank">🟢 WhatsApp</a>
-          <a class="ig" href="https://www.instagram.com/cd_ricardomendez_sancarlos" target="_blank">📸 Instagram</a>
-          <a class="fb" href="https://www.facebook.com/RICARDOMENDEZSANCARLOS" target="_blank">📘 Facebook</a>
+          <a class="wa" id="whatsappPublic" href="https://wa.me/56994413797" target="_blank">🟢 WhatsApp</a>
+          <a class="ig" id="instagramPublic" href="https://www.instagram.com/cd_ricardomendez_sancarlos" target="_blank">📸 Instagram</a>
+          <a class="fb" id="facebookPublic" href="https://www.facebook.com/RICARDOMENDEZSANCARLOS" target="_blank">📘 Facebook</a>
         </div>
       </div>
     </section>
@@ -213,12 +242,16 @@
           <button class="tab active" data-tab="tabGeneral">General</button>
           <button class="tab" data-tab="tabPartido">Próximo partido</button>
           <button class="tab" data-tab="tabHistoria">Historia</button>
+          <button class="tab" data-tab="tabDirectiva">Directiva</button>
+          <button class="tab" data-tab="tabPalmares">Palmarés</button>
+          <button class="tab" data-tab="tabTimeline">Línea tiempo</button>
+          <button class="tab" data-tab="tabResultados">Resultados</button>
           <button class="tab" data-tab="tabNoticias">Noticias</button>
           <button class="tab" data-tab="tabGaleria">Fotos/Videos</button>
           <button class="tab" data-tab="tabFixture">Fixture</button>
           <button class="tab" data-tab="tabPosiciones">Puntajes</button>
-          <button class="tab" data-tab="tabSocios">Socios</button>
           <button class="tab" data-tab="tabSponsors">Auspiciadores</button>
+          <button class="tab" data-tab="tabSocios">Socios</button>
         </div>
 
         <section id="tabGeneral" class="tab-content">
@@ -228,8 +261,12 @@
           <textarea id="editDescription" placeholder="Descripción principal"></textarea>
           <input id="anniversaryInput" placeholder="Aniversario. Ej: 12/08/2026">
           <input id="whatsappInput" placeholder="WhatsApp. Ej: 56994413797">
+          <input id="instagramInput" placeholder="Instagram URL">
+          <input id="facebookInput" placeholder="Facebook URL">
           <input id="metricSeriesInput" placeholder="Cantidad de series">
           <input id="metricSociosInput" placeholder="Cantidad de socios">
+          <input id="metricYearsInput" placeholder="Años de historia">
+          <input id="metricTitlesInput" placeholder="Campeonatos">
           <input id="metricSponsorsInput" placeholder="Cantidad de auspiciadores">
           <input id="metricAnniversaryInput" placeholder="Métrica aniversario. Ej: 12/08">
           <button id="saveGeneral">Guardar general</button>
@@ -237,7 +274,7 @@
 
         <section id="tabPartido" class="tab-content hidden">
           <input id="matchRival" placeholder="Nombre club rival">
-          <input id="matchLogoFile" type="file" accept="image/*"><p class="hint">Al cargar un logo con fondo blanco, el sistema lo limpiará, recortará y centrará automáticamente.</p>
+          <input id="matchLogoFile" type="file" accept="image/*"><p class="hint">Al cargar un logo con fondo blanco, el sistema lo limpiará y centrará automáticamente.</p>
           <input id="matchLogoUrl" placeholder="O pega URL del logo rival">
           <select id="matchSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
 <option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
@@ -256,29 +293,15 @@
           <button id="saveMatch">Guardar próximo partido</button>
         </section>
 
-        <section id="tabHistoria" class="tab-content hidden">
-          <textarea id="historyInput" placeholder="Historia del club"></textarea>
-          <input id="presidentInput" placeholder="Presidente actual">
-          <button id="saveHistory">Guardar historia</button>
-        </section>
+        <section id="tabHistoria" class="tab-content hidden"><textarea id="historyInput" placeholder="Historia del club"></textarea><input id="presidentInput" placeholder="Presidente actual"><button id="saveHistory">Guardar historia</button></section>
+        <section id="tabDirectiva" class="tab-content hidden"><input id="dirRole" placeholder="Cargo"><input id="dirName" placeholder="Nombre"><button id="addDirectiva">Agregar directiva</button><div id="adminDirectivaList"></div></section>
+        <section id="tabPalmares" class="tab-content hidden"><input id="palYear" placeholder="Año"><input id="palTitle" placeholder="Título / copa / reconocimiento"><button id="addPalmares">Agregar palmarés</button><div id="adminPalmaresList"></div></section>
+        <section id="tabTimeline" class="tab-content hidden"><input id="timeYear" placeholder="Año"><input id="timeText" placeholder="Hito histórico"><button id="addTimeline">Agregar hito</button><div id="adminTimelineList"></div></section>
+        <section id="tabResultados" class="tab-content hidden"><input id="resDate" placeholder="Fecha"><input id="resMatch" placeholder="Partido"><input id="resScore" placeholder="Resultado"><input id="resScorers" placeholder="Goleadores"><button id="addResult">Agregar resultado</button><div id="adminResultsList"></div></section>
 
-        <section id="tabNoticias" class="tab-content hidden">
-          <input id="newsTitle" placeholder="Título noticia">
-          <textarea id="newsText" placeholder="Texto noticia"></textarea>
-          <button id="addNews">Publicar noticia</button>
-        </section>
-
-        <section id="tabGaleria" class="tab-content hidden">
-          <input id="mediaTitle" placeholder="Título">
-          <input id="mediaFile" type="file" accept="image/*,video/*">
-          <input id="mediaUrl" placeholder="O pega URL">
-          <select id="mediaType"><option>Foto</option><option>Video</option></select>
-          <button id="addMedia">Adjuntar y publicar</button>
-        </section>
-
-        <section id="tabFixture" class="tab-content hidden">
-          <input id="fxDate" placeholder="Fecha">
-          <select id="fxSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
+        <section id="tabNoticias" class="tab-content hidden"><input id="newsTitle" placeholder="Título noticia"><textarea id="newsText" placeholder="Texto noticia"></textarea><input id="newsImageFile" type="file" accept="image/*"><input id="newsImageUrl" placeholder="O pega URL imagen"><button id="addNews">Publicar noticia</button></section>
+        <section id="tabGaleria" class="tab-content hidden"><input id="mediaTitle" placeholder="Título"><input id="mediaFile" type="file" accept="image/*,video/*"><input id="mediaUrl" placeholder="O pega URL"><select id="mediaType"><option>Foto</option><option>Video</option></select><button id="addMedia">Adjuntar y publicar</button></section>
+        <section id="tabFixture" class="tab-content hidden"><input id="fxDate" placeholder="Fecha"><select id="fxSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
 <option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
 <option value="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</option>
 <option value="SERIE JUVENILES">SERIE JUVENILES</option>
@@ -288,15 +311,8 @@
 <option value="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</option>
 <option value="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</option>
 <option value="SERIE PLATINOS">SERIE PLATINOS</option>
-<option value="SERIE HONOR">SERIE HONOR</option></select>
-          <input id="fxGame" placeholder="Partido">
-          <input id="fxPlace" placeholder="Cancha">
-          <input id="fxHour" placeholder="Hora">
-          <button id="addFixture">Guardar partido</button>
-        </section>
-
-        <section id="tabPosiciones" class="tab-content hidden">
-          <select id="posSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
+<option value="SERIE HONOR">SERIE HONOR</option></select><input id="fxGame" placeholder="Partido"><input id="fxPlace" placeholder="Cancha"><input id="fxHour" placeholder="Hora"><button id="addFixture">Guardar partido</button></section>
+        <section id="tabPosiciones" class="tab-content hidden"><select id="posSerie"><option value="SERIE PEQUES">SERIE PEQUES</option>
 <option value="SERIE SEGUNDA INFANTIL">SERIE SEGUNDA INFANTIL</option>
 <option value="SERIE PRIMERA INFANTIL">SERIE PRIMERA INFANTIL</option>
 <option value="SERIE JUVENILES">SERIE JUVENILES</option>
@@ -306,25 +322,9 @@
 <option value="SERIE SEGUNDA ADULTOS">SERIE SEGUNDA ADULTOS</option>
 <option value="SERIE PRIMERA ADULTOS">SERIE PRIMERA ADULTOS</option>
 <option value="SERIE PLATINOS">SERIE PLATINOS</option>
-<option value="SERIE HONOR">SERIE HONOR</option></select>
-          <input id="positionsCsv" type="file" accept=".csv,text/csv">
-          <p class="hint">Formato CSV: serie,equipo,pj,pg,pe,pp,dg,pts</p>
-          <button id="importCsv">Cargar CSV automático</button>
-          <button id="downloadTemplateAdmin">Descargar plantilla CSV</button>
-          <hr>
-          <input id="posTeam" placeholder="Equipo">
-          <input id="posPJ" placeholder="PJ"><input id="posPG" placeholder="PG"><input id="posPE" placeholder="PE"><input id="posPP" placeholder="PP"><input id="posDG" placeholder="DG"><input id="posPTS" placeholder="PTS">
-          <button id="addPosition">Agregar manual</button>
-        </section>
-
+<option value="SERIE HONOR">SERIE HONOR</option></select><input id="positionsCsv" type="file" accept=".csv,text/csv"><p class="hint">Formato CSV: serie,equipo,pj,pg,pe,pp,dg,pts</p><button id="importCsv">Cargar CSV automático</button><button id="downloadTemplateAdmin">Descargar plantilla CSV</button><hr><input id="posTeam" placeholder="Equipo"><input id="posPJ" placeholder="PJ"><input id="posPG" placeholder="PG"><input id="posPE" placeholder="PE"><input id="posPP" placeholder="PP"><input id="posDG" placeholder="DG"><input id="posPTS" placeholder="PTS"><button id="addPosition">Agregar manual</button></section>
+        <section id="tabSponsors" class="tab-content hidden"><input id="sponsorName" placeholder="Nombre auspiciador"><input id="sponsorFile" type="file" accept="image/*"><input id="sponsorUrl" placeholder="O pega URL de logo"><button id="addSponsor">Agregar auspiciador</button><div id="adminSponsorsList"></div></section>
         <section id="tabSocios" class="tab-content hidden"><div id="requestList"></div></section>
-
-        <section id="tabSponsors" class="tab-content hidden">
-          <input id="sponsorName" placeholder="Nombre auspiciador">
-          <input id="sponsorFile" type="file" accept="image/*"><p class="hint">Los auspiciadores se limpian, recortan y mantienen el mismo estilo visual automáticamente.</p>
-          <input id="sponsorUrl" placeholder="O pega URL de logo">
-          <button id="addSponsor">Agregar auspiciador</button>
-        </section>
       </div>
     </div>
   </div>

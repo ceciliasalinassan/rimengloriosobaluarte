@@ -1,10 +1,16 @@
-# Club Deportivo Ricardo Méndez V16
+# Club Deportivo Ricardo Méndez V19 Premium Total
 
-Corrección:
-- Auspiciadores sin deformación.
-- Logos mantienen proporción original.
-- Mejor centrado de logos horizontales y verticales.
-- Nuevos auspiciadores se procesan en formato horizontal premium.
-- Se mantiene fondo, admin, WhatsApp, redes, tablas y gráficos.
+Incluye:
+- Fondo vivo premium: estadio real, público, fuegos artificiales, luces LED y humo sutil.
+- Escudo premium con halo azul/dorado, movimiento, brillo y reflejo.
+- Contadores animados.
+- Panel administrador ampliado: próximo partido, noticias con imagen, fotos, videos, tablas, tabla acumulada, historia, directiva, auspiciadores, redes sociales, estadísticas, resultados, palmarés y línea de tiempo.
+- Ranking general del club por series.
+- Últimos resultados.
+- Palmarés histórico.
+- Línea de tiempo desde 1932.
+- Directiva.
+- Auspiciadores manuales desde Admin.
+- Vista pública sin botones administrativos.
 
-Clave admin demo: admin1932
+Clave demo admin: admin1932
